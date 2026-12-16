@@ -47,6 +47,9 @@ Spark 3.5, or on Java below 21, stay on 4.x.
   4.x managed Jackson to 2.15.2 only inside its own build, so applications that
   did not manage Jackson themselves resolved the 2.12.2 that json4s brings,
   with or without `onfhir-libs-bom`.
+- Applications that depend only on `onfhir-validation_2.13` get the Scala
+  library it is built with. Before, they resolved the older one json4s brings
+  (2.13.5 with 4.0.1).
 
 ### Security
 

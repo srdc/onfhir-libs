@@ -44,6 +44,11 @@
         </plugins>
     </build>
     <dependencies>
+        <!-- Scala Language -->
+        <dependency>
+            <groupId>org.scala-lang</groupId>
+            <artifactId>scala-library</artifactId>
+        </dependency>
         <!-- Onfhir internal dependencies-->
         <dependency>
             <groupId>io.onfhir</groupId>

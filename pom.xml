@@ -90,7 +90,9 @@
         <maven.compiler.release>21</maven.compiler.release>
         <library.gates.skip>false</library.gates.skip>
 
-        <!-- The Scala patch release Spark 4.3.x is built with. -->
+        <!-- The Scala patch release Spark 4.3.x is built with. Every Scala module
+             declares scala-library directly, so that consumers do not resolve
+             the older one json4s brings. -->
         <scala.version>2.13.18</scala.version>
         <scala.binary.version>2.13</scala.binary.version>
         <scala.pcombinators>2.4.0</scala.pcombinators>

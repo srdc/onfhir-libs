@@ -38,6 +38,11 @@
         </plugins>
     </build>
     <dependencies>
+        <!-- Scala Language -->
+        <dependency>
+            <groupId>org.scala-lang</groupId>
+            <artifactId>scala-library</artifactId>
+        </dependency>
         <!-- JSON Utilities -->
         <dependency>
             <groupId>org.json4s</groupId>
