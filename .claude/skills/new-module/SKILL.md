@@ -12,6 +12,8 @@ of these; the easy ones to forget are the two gate scripts.
 2. **Module `pom.xml`**:
    - parent `io.onfhir:onfhir-libs-parent`, version via `${revision}`;
    - sibling dependencies use `${onfhir.libs.version}`;
+   - Scala modules declare `jackson-databind` and `jackson-core` directly
+     (see `jackson.version` in the root POM);
    - logging: `slf4j-api` only - never an SLF4J provider;
    - test wiring: specs2 in `test` scope and
      `<testSourceDirectory>src/test/scala</testSourceDirectory>` (modules

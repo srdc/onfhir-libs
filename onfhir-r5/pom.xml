@@ -59,6 +59,16 @@
             <artifactId>onfhir-r4_${scala.binary.version}</artifactId>
             <version>${onfhir.libs.version}</version>
         </dependency>
+        <!-- Declared so that consumers resolve it too: json4s brings an older
+             Jackson. See jackson.version in the parent POM. -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+        </dependency>
         <!-- Integration tests only: the real FHIR R5 standard definitions
              package and the release-neutral configuration pipeline. -->
         <dependency>

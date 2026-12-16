@@ -108,7 +108,14 @@
              FHIR JSON. Overridden to a patched release of the same 2.21 line.
              Stay below 2.22: Spark's jackson-module-scala 2.21.2 accepts only
              jackson-databind >= 2.21.0 and < 2.22.0, and a Spark session fails
-             to start with anything newer. -->
+             to start with anything newer.
+
+             Managing the version here only affects this build. Every Scala
+             module also declares jackson-databind and jackson-core as direct
+             dependencies, because that is what reaches consumers through the
+             published POMs. All of them have to: in a module that left it to
+             onfhir-common, the older copy under a consumer's own json4s-jackson
+             would be just as near and could win. -->
         <jackson.version>2.21.9</jackson.version>
         <!-- The ANTLR runtime Spark 4.3.x bundles. It must equal the version of
              the tool that generated the FHIRPath parser: ANTLR changed its
@@ -410,7 +417,7 @@
                 <artifactId>json4s-jackson_${scala.binary.version}</artifactId>
                 <version>${json4s.version}</version>
             </dependency>
-            <!-- Imported so every Jackson artifact json4s pulls in resolves at
+            <!-- Imported so every Jackson artifact in this build resolves at
                  one coherent version. See the jackson.version property. -->
             <dependency>
                 <groupId>com.fasterxml.jackson</groupId>

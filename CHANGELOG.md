@@ -32,22 +32,33 @@ Spark 3.5, or on Java below 21, stay on 4.x.
   FHIRPath parser is regenerated with the matching tool from an unchanged
   grammar; a runtime older than 4.10 cannot load it.
 - Scala 2.13.16 to 2.13.18, the patch release Spark 4.3.x is built with.
-- Jackson (transitive, under json4s) is managed up from 2.15.2 to 2.21.9. It
-  stays on the 2.21 line because Spark 4.3's `jackson-module-scala` rejects
-  2.22 and newer.
+- Jackson moves to 2.21.9. Every Scala module now declares `jackson-databind`
+  and `jackson-core` directly, so applications resolve that version without
+  managing it themselves. It stays on the 2.21 line because Spark 4.3's
+  `jackson-module-scala` rejects 2.22 and newer.
 - `onfhir-client_2.13` moves to `nimbus-jose-jwt` 10.11 (from 9.37.3) and
   `oauth2-oidc-sdk` 11.39.1 (from 11.9.1).
 - commons-lang3 3.17.0 to 3.20.0, commons-text 1.13.0 to 1.15.0, slf4j-api
   2.0.18 to 2.0.20, and Typesafe config 1.4.9 to 1.4.10.
 
+### Fixed
+
+- Applications get the Jackson version the libraries are built and tested with.
+  4.x managed Jackson to 2.15.2 only inside its own build, so applications that
+  did not manage Jackson themselves resolved the 2.12.2 that json4s brings,
+  with or without `onfhir-libs-bom`.
+
 ### Security
 
 - The upgrades close published advisories in dependencies these libraries
-  bring in: those against Jackson 2.15.2 (`jackson-databind` and
-  `jackson-core`), CVE-2025-48924 in commons-lang3, CVE-2025-53864 in
-  `nimbus-jose-jwt`, and CVE-2024-57699 in `json-smart` (under
-  `oauth2-oidc-sdk`). On a Spark cluster, Spark's own Jackson normally takes
-  precedence; see section 3.2 of the migration guide.
+  bring in: those against the Jackson versions 4.x was built with (2.15.2) and
+  handed to applications (2.12.2), CVE-2025-48924 in commons-lang3,
+  CVE-2025-53864 in `nimbus-jose-jwt`, and CVE-2024-57699 in `json-smart`
+  (under `oauth2-oidc-sdk`). Another dependency, or Spark's own Jackson on a
+  cluster, can still take precedence; see section 3.2 of the migration guide.
+- Applications that stay on 4.x should manage Jackson themselves, to 2.15.2 or
+  a newer release that their Spark version accepts. The 4.0.0 entry below says
+  CVE-2020-36518 is closed, but that holds only where the application does so.
 
 ## 4.0.1 - 2026-09-09
 
