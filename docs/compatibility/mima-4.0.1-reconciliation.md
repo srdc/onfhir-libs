@@ -1,13 +1,13 @@
-# MiMa 4.0.0 Compatibility Reconciliation
+# MiMa 4.0.1 Compatibility Reconciliation
 
-The accepted machine baseline (`mima-4.0.0-accepted.txt`) compares the current
-reusable JARs with the published `4.0.0` artifacts on Maven Central. The
-baseline was retargeted from `3.3` to `4.0.0` immediately after the 4.0.0
-release (RELEASING.md section 5), so each development cycle in the 4.x line is
-measured against the newest published API instead of an increasingly distant
-one. That retarget is what makes the versioning policy enforceable: a break
-introduced against 4.0.0 shows up on the next gate run rather than at the next
-major.
+The accepted machine baseline (`mima-4.0.1-accepted.txt`) compares the current
+reusable JARs with the published `4.0.1` artifacts on Maven Central. The
+baseline is retargeted after every release (RELEASING.md section 5) - from
+`3.3` to `4.0.0`, and from `4.0.0` to `4.0.1` - so each development cycle in
+the 4.x line is measured against the newest published API instead of an
+increasingly distant one. That retarget is what makes the versioning policy
+enforceable: a break introduced against 4.0.1 shows up on the next gate run
+rather than at the next major.
 
 ## What belongs in this baseline
 
@@ -27,7 +27,7 @@ migration-guide entry in the same change (see the `mima-update` skill).
 
 | MiMa report group | Intended change / migration-guide section |
 |---|---|
-| _(none yet)_ | The 4.0.0 baseline starts clean - all fourteen compared artifacts are `COMPATIBLE` with the published release. |
+| _(none yet)_ | The 4.0.1 baseline starts clean - all fourteen compared artifacts are `COMPATIBLE` with the published release. |
 
 ## Historical record
 

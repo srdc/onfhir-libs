@@ -1,7 +1,7 @@
 # MiMa accepted compatibility report
-# Baseline: io.onfhir reusable artifacts 4.0.0
+# Baseline: io.onfhir reusable artifacts 4.0.1
 # Every reported break must have a corresponding migration-guide entry.
-# Reconciliation: docs/compatibility/mima-4.0.0-reconciliation.md
+# Reconciliation: docs/compatibility/mima-4.0.1-reconciliation.md
 
 ## onfhir-common_2.13
 COMPATIBLE
