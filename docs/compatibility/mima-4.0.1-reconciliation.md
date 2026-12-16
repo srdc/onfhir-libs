@@ -1,45 +1,46 @@
 # MiMa 4.0.1 Compatibility Reconciliation
 
 The accepted machine baseline (`mima-4.0.1-accepted.txt`) compares the current
-reusable JARs with the published `4.0.1` artifacts on Maven Central. The
-baseline is retargeted after every release (RELEASING.md section 5) - from
-`3.3` to `4.0.0`, and from `4.0.0` to `4.0.1` - so each development cycle in
-the 4.x line is measured against the newest published API instead of an
-increasingly distant one. That retarget is what makes the versioning policy
-enforceable: a break introduced against 4.0.1 shows up on the next gate run
-rather than at the next major.
-
-## What belongs in this baseline
-
-Within the 4.x line the baseline should contain nothing but `COMPATIBLE`:
-
-- A **patch** (`4.0.x`) fixes behaviour without changing the API.
-- A **minor** (`4.x.0`) only adds, and additions are binary compatible, so they
-  produce no findings.
-- A **break** belongs in the next major. Deprecate in a minor, remove in the
-  following major.
-
-Any non-`COMPATIBLE` entry that appears here is therefore one of two things: a
-regression to fix in the code, or work parked for 5.0.0 that must not be
-accepted into this baseline. Neither is something to wave through with
-`-UpdateBaseline`; that switch requires a reconciliation row here and a
-migration-guide entry in the same change (see the `mima-update` skill).
+reusable JARs with the published `4.0.1` artifacts on Maven Central. Version
+`5.0.0` is intentionally a major release. This table groups every reported
+issue family and connects it to the consumer-facing
+[4.x to 5.0.0 migration guide](../migration/4.x-to-5.0.0.md) rather than
+restating individual findings.
 
 | MiMa report group | Intended change / migration-guide section |
 |---|---|
-| _(none yet)_ | The 4.0.1 baseline starts clean - all fourteen compared artifacts are `COMPATIBLE` with the published release. |
+| `IncompatibleMethType` and `IncompatibleResultType` in Common, Client, Path, Query, Config, Expression, Validation, Template Engine, R4, and STU3 | json4s 4.0 moved the AST types from `org.json4s.JsonAST$*` to `org.json4s.*`; every signature that mentions FHIR content changes with them (guide 3.1) |
+| `ReversedMissingMethod` on traits and abstract classes (`IFhirFoundationResourceParser`, `IOnFhirClient`, the terminology services, the validators, `IFhirExpressionLanguageHandler`, `FhirPathResult`, ...) | the same relocation seen from an implementor: the abstract method carries the new json4s type, so an implementation compiled against 4.x does not implement it (guide 3.1) |
+| `DirectMissingMethod` (`IFhirFoundationResourceParser.parseStructureDefinition`, `FhirRestriction.matches`, and the `evaluateExpression$default$3` / `satisfies$default$3` default arguments of `IFhirExpressionLanguageHandler`) | the same relocation: the method exists with the new json4s type, and MiMa reports the old signature as missing (guide 3.1) |
+| Definitions R4, R5, and STU3; R5 | `COMPATIBLE` |
+
+The report holds 401 findings in ten artifacts. They were checked against the
+class files as well as by reading the report: listing every public and
+protected member of the 4.0.1 and 5.0.0 JARs with `javap` and rewriting
+`org/json4s/JsonAST$` to `org/json4s/` makes the two lists identical in all
+eleven Scala artifacts. Nothing was removed, added, or changed for any other
+reason, including the regenerated ANTLR classes in Path.
+
+## What else may enter this baseline
+
+Until 5.0.0 ships, another intentional break may be added, with its own row
+here and its own migration-guide entry in the same change (see the
+`mima-update` skill). Anything else the gate reports is a regression to fix in
+the code.
+
+After 5.0.0 ships, the gate is retargeted at it (RELEASING.md section 5) and
+this pair becomes the permanent record of what 5.0.0 changed. It is then never
+regenerated. Within the 5.x line the new baseline holds nothing but
+`COMPATIBLE`: patches fix behavior, minors only add, and breaks wait for the
+next major.
 
 ## Historical record
 
-The 3.x-to-4.0.0 transition is not restated here. Its accepted breaks, and the
-reasoning connecting each report group to a migration-guide section, remain in
+The 3.x-to-4.0.0 breaks remain in
 [`mima-3.3-reconciliation.md`](mima-3.3-reconciliation.md) alongside the machine
-baseline `mima-3.3-accepted.txt`. Both are kept as the permanent record of what
-4.0.0 changed, and neither is regenerated again.
+baseline `mima-3.3-accepted.txt`.
 
-One retarget detail worth knowing: `$newArtifacts` in
-`scripts/check-binary-compatibility.ps1` is now empty. Against the 3.3 baseline
-it excused seven coordinates that had no published counterpart, and an artifact
-named in that list is skipped rather than compared - so it must stay empty
-unless a genuinely new coordinate ships, or the gate would silently stop
-checking it.
+`$newArtifacts` in `scripts/check-binary-compatibility.ps1` is empty and must
+stay empty unless a genuinely new coordinate ships: an artifact named in that
+list is skipped rather than compared, so a stale entry silently stops checking
+it.

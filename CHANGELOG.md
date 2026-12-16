@@ -6,8 +6,48 @@ versioned independently of the Repofyr server.
 All coordinates release together at one version. Patches are fixes only,
 minors are additive and backward binary-compatible, and binary-incompatible
 changes occur only in a major release - where they additionally get a row in
-the [migration guide](docs/migration/3.x-to-4.0.0.md) and a reconciled MiMa
-baseline under `docs/compatibility/`.
+the migration guide ([4.x to 5.0.0](docs/migration/4.x-to-5.0.0.md),
+[3.x to 4.0.0](docs/migration/3.x-to-4.0.0.md)) and a reconciled MiMa baseline
+under `docs/compatibility/`.
+
+## 5.0.0 (unreleased)
+
+Moves the libraries to the dependency line of Apache Spark 4.3 and to Java 21.
+The `io.onfhir` API is unchanged in source, but every consumer must recompile;
+see the [migration guide](docs/migration/4.x-to-5.0.0.md). Applications on
+Spark 3.5, or on Java below 21, stay on 4.x.
+
+### Changed
+
+- **Breaking:** the artifacts require Java 21 or newer (class file version 65;
+  4.x targeted Java 11). Building the reactor requires JDK 21, enforced at the
+  start of the build.
+- **Breaking:** json4s moves from 3.7.0-M11 to 4.0.7, the version Spark 4.3.x
+  bundles. json4s types are part of the public API and json4s 4.0 relocated
+  them (`org.json4s.JsonAST$JObject` became `org.json4s.JObject`), which
+  changes the binary signature of most methods that take or return FHIR
+  content. Sources that import `org.json4s.JsonAST.*` still compile.
+- **Breaking:** `onfhir-path_2.13` needs the ANTLR 4.13 runtime
+  (`antlr4-runtime` 4.7 to 4.13.1, the version Spark 4.3.x bundles). The
+  FHIRPath parser is regenerated with the matching tool from an unchanged
+  grammar; a runtime older than 4.10 cannot load it.
+- Scala 2.13.16 to 2.13.18, the patch release Spark 4.3.x is built with.
+- Jackson (transitive, under json4s) is managed up from 2.15.2 to 2.21.9. It
+  stays on the 2.21 line because Spark 4.3's `jackson-module-scala` rejects
+  2.22 and newer.
+- `onfhir-client_2.13` moves to `nimbus-jose-jwt` 10.11 (from 9.37.3) and
+  `oauth2-oidc-sdk` 11.39.1 (from 11.9.1).
+- commons-lang3 3.17.0 to 3.20.0, commons-text 1.13.0 to 1.15.0, slf4j-api
+  2.0.18 to 2.0.20, and Typesafe config 1.4.9 to 1.4.10.
+
+### Security
+
+- The upgrades close published advisories in dependencies these libraries
+  bring in: those against Jackson 2.15.2 (`jackson-databind` and
+  `jackson-core`), CVE-2025-48924 in commons-lang3, CVE-2025-53864 in
+  `nimbus-jose-jwt`, and CVE-2024-57699 in `json-smart` (under
+  `oauth2-oidc-sdk`). On a Spark cluster, Spark's own Jackson normally takes
+  precedence; see section 3.2 of the migration guide.
 
 ## 4.0.1 - 2026-09-09
 

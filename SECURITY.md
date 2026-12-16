@@ -20,7 +20,8 @@ within five business days.
 
 | Version | Supported |
 |---|---|
-| 4.0.x | yes |
+| 5.0.x | yes |
+| 4.0.x (Spark 3.5, Java 11) | yes |
 | 3.x and earlier (monorepo line) | no |
 
 ## Scope notes

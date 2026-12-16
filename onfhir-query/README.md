@@ -18,7 +18,7 @@ The artifact carries the Scala 2.13 binary-version suffix:
 <dependency>
   <groupId>io.onfhir</groupId>
   <artifactId>onfhir-query_2.13</artifactId>
-  <version>4.0.0</version>
+  <version>5.0.0</version>
 </dependency>
 ```
 

@@ -1,9 +1,10 @@
 # Compares current reusable artifacts with the last public 4.0.1 release using
 # MiMa CLI. Retargeted after every release (RELEASING.md section 5) so the
 # working tree is always measured against the newest published API instead of
-# an ageing one. Within the 4.x line the accepted baseline should therefore
-# contain only COMPATIBLE entries; a break belongs in a major release,
-# reconciled with a migration guide. ASCII-only for Windows PowerShell 5.1.
+# an ageing one. Within a major line the accepted baseline contains only
+# COMPATIBLE entries. The tree is now heading for 5.0.0, so the baseline also
+# holds that major's intended breaks, each reconciled with the migration guide.
+# ASCII-only for Windows PowerShell 5.1.
 
 param(
     [string]$PreviousVersion = "4.0.1",

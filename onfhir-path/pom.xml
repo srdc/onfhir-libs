@@ -117,7 +117,7 @@
         <dependency>
             <groupId>org.antlr</groupId>
             <artifactId>antlr4-runtime</artifactId>
-            <version>4.7</version>
+            <version>${antlr4.version}</version>
         </dependency>
 
         <dependency>

@@ -140,7 +140,7 @@ chain before anything is published:
 
 ## 4. Publish (maintainer only, explicitly authorized)
 
-1. Publish the staged `4.x` artifacts to Maven Central through the SRDC
+1. Publish the staged artifacts to Maven Central through the SRDC
    account.
 2. Tag `v<version>` and push the repository and tag.
 3. Create the GitHub release: changelog excerpt plus a link to the

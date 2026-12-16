@@ -1,8 +1,8 @@
 # Contributing
 
 Thank you for contributing to the onFHIR reusable libraries. Read `AGENTS.md`
-and the [3.x to 4.0.0 migration guide](docs/migration/3.x-to-4.0.0.md) before
-changing a public contract.
+and the [4.x to 5.0.0 migration guide](docs/migration/4.x-to-5.0.0.md) before
+changing a public contract. Building requires JDK 21.
 
 ## Development certificate of origin
 

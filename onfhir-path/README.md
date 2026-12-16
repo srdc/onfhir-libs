@@ -31,7 +31,7 @@ The artifact carries the Scala 2.13 binary-version suffix:
 <dependency>
   <groupId>io.onfhir</groupId>
   <artifactId>onfhir-path_2.13</artifactId>
-  <version>4.0.0</version>
+  <version>5.0.0</version>
 </dependency>
 ```
 
@@ -364,7 +364,7 @@ tool and grammar are not packaged into the published artifact:
 | File | Role |
 |---|---|
 | `FhirPathExpr.g4` | the grammar |
-| `antlr-4.7-complete.jar` | the pinned ANTLR 4.7 tool, matching the `antlr4-runtime` dependency |
+| `antlr-4.13.1-complete.jar` | the pinned ANTLR 4.13.1 tool, matching the `antlr4-runtime` dependency |
 | `FhirPathExpr.tokens`, `FhirPathExprLexer.tokens` | token files emitted by the last generation |
 
 Regenerate after editing the grammar. Run it from inside `grammar/`, because
@@ -374,16 +374,16 @@ sources for no reason:
 
 ```shell
 cd onfhir-path/grammar
-java -jar antlr-4.7-complete.jar -visitor -package io.onfhir.path.grammar -o ../src/main/java/io/onfhir/path/grammar FhirPathExpr.g4
+java -jar antlr-4.13.1-complete.jar -visitor -package io.onfhir.path.grammar -o ../src/main/java/io/onfhir/path/grammar FhirPathExpr.g4
 ```
 
-Regenerating without editing the grammar reproduces five of the six committed
-sources byte for byte. `FhirPathExprParser.java` differs on two lines: the
-committed copy shortens ANTLR's fully qualified `org.antlr.v4.runtime.atn.ATN`
-to `ATN`, which the file's wildcard import already covers. That hand edit has
-been in the tree since long before the library split, so a regeneration
-reintroduces the long form. Both compile and behave identically; keep whichever
-form you prefer, but expect those two lines in the diff.
+Regenerating without editing the grammar reproduces all six committed sources
+and both `.tokens` files. On Windows the tool writes CRLF line endings, which
+Git normalizes to the LF this repository uses.
+
+The tool writes everything to the output directory. Move the two `.tokens`
+files back into `grammar/`, and discard the `.interp` files, which nothing
+uses.
 
 Keep the tool version and the `antlr4-runtime` dependency version in step: the
 generated parser checks that the runtime it loads matches the tool that emitted
