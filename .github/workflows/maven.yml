@@ -2,9 +2,9 @@ name: Maven verification
 
 on:
   push:
-    branches: [main]
+    branches: [main, 4.x]
   pull_request:
-    branches: [main]
+    branches: [main, 4.x]
 
 jobs:
   boundaries:
@@ -38,6 +38,10 @@ jobs:
           cache: maven
       - name: Set up Coursier
         uses: coursier/setup-action@v3
+        with:
+          # Only `cs launch` is needed. The default app, sbtn, resolves the
+          # latest sbt release and fails the job whenever that download does.
+          apps: ''
       - name: MiMa against the last published release
         shell: pwsh
         run: ./scripts/check-binary-compatibility.ps1
