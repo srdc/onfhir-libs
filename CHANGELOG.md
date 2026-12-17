@@ -10,7 +10,7 @@ the migration guide ([4.x to 5.0.0](docs/migration/4.x-to-5.0.0.md),
 [3.x to 4.0.0](docs/migration/3.x-to-4.0.0.md)) and a reconciled MiMa baseline
 under `docs/compatibility/`.
 
-## 5.0.0 (unreleased)
+## 5.0.0 - 2026-12-17
 
 Moves the libraries to the dependency line of Apache Spark 4.3 and to Java 21.
 The `io.onfhir` API is unchanged in source, but every consumer must recompile;
