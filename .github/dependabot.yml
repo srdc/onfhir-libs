@@ -8,6 +8,19 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # Pinned to the line Apache Spark 4.3 bundles; see the comments beside each
+    # property in the root pom.xml. These move together with a Spark upgrade.
+    ignore:
+      - dependency-name: "org.json4s:*"
+        versions: ["[4.1.0-M1,)"]
+      - dependency-name: "com.fasterxml.jackson:jackson-bom"
+        versions: ["[2.22.0,)"]
+      - dependency-name: "org.antlr:antlr4-runtime"
+        versions: ["[4.13.2,)"]
+      - dependency-name: "org.scala-lang:scala-library"
+        versions: ["[2.13.19,)"]
+      - dependency-name: "org.scala-lang:scala-reflect"
+        versions: ["[2.13.19,)"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:

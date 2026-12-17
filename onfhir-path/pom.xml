@@ -114,10 +114,20 @@
             <artifactId>onfhir-common_${scala.binary.version}</artifactId>
             <version>${onfhir.libs.version}</version>
         </dependency>
+        <!-- Declared so that consumers resolve it too: json4s brings an older
+             Jackson. See jackson.version in the parent POM. -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.antlr</groupId>
             <artifactId>antlr4-runtime</artifactId>
-            <version>4.7</version>
+            <version>${antlr4.version}</version>
         </dependency>
 
         <dependency>

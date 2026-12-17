@@ -80,7 +80,7 @@ STU3 foundation-resource parsers:
 <dependency>
   <groupId>io.onfhir</groupId>
   <artifactId>onfhir-definitions-stu3</artifactId>
-  <version>4.0.0</version>
+  <version>5.0.0</version>
   <scope>test</scope>
 </dependency>
 ```
@@ -98,7 +98,7 @@ passing explicit paths to `FSConfigReader` and omitting this dependency.
 
 ## Versioning
 
-The artifact version tracks the onfhir-libs release line (currently `4.0.0`)
+The artifact version tracks the onfhir-libs release line (currently `5.0.0`)
 so that it stays in lockstep with the reactor. The FHIR package version it
 carries is `3.0.2` and is recorded in `onfhir-definitions-stu3.properties`, not
 in the Maven version. A future FHIR release gets its own artifact rather than a

@@ -140,7 +140,7 @@ chain before anything is published:
 
 ## 4. Publish (maintainer only, explicitly authorized)
 
-1. Publish the staged `4.x` artifacts to Maven Central through the SRDC
+1. Publish the staged artifacts to Maven Central through the SRDC
    account.
 2. Tag `v<version>` and push the repository and tag.
 3. Create the GitHub release: changelog excerpt plus a link to the
@@ -166,6 +166,7 @@ chain before anything is published:
   baseline and reconciliation as the permanent record of that release,
   never regenerating them. The 4.0.0 retarget followed exactly this shape:
   `mima-3.3-*` stayed as the 4.0.0 record, `mima-4.0.0-*` became the live
-  pair.
+  pair. After a patch or minor, whose baseline holds no breaks to preserve,
+  rename the live pair to the new version instead, as the 4.0.1 retarget did.
 - Bump `revision` in the root `pom.xml` to the next development version.
 - Announce as appropriate (release notes, downstream consumers).

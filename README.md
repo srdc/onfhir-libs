@@ -34,7 +34,7 @@ Use only the modules needed by your application. For example:
 <dependency>
   <groupId>io.onfhir</groupId>
   <artifactId>onfhir-client_2.13</artifactId>
-  <version>4.0.0</version>
+  <version>5.0.0</version>
 </dependency>
 ```
 
@@ -46,7 +46,7 @@ Applications using several modules can import the optional BOM:
     <dependency>
       <groupId>io.onfhir</groupId>
       <artifactId>onfhir-libs-bom</artifactId>
-      <version>4.0.0</version>
+      <version>5.0.0</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -63,8 +63,8 @@ install a provider receive SLF4J's no-operation fallback behavior.
 
 ## Build and verification
 
-JDK 17 and Maven are used for the verified build; emitted bytecode targets
-Java 11.
+JDK 21 and Maven are used for the verified build; emitted bytecode targets
+Java 21. The build stops with a clear message on an older JDK.
 
 ```shell
 mvn test
@@ -77,11 +77,20 @@ artifacts. Activating it does not publish to Maven Central.
 
 ## Compatibility and license
 
-Version 4.0.0 intentionally contains major API changes and module moves from
-the 3.x monorepo line. See the
-[migration guide](docs/migration/3.x-to-4.0.0.md), the
+| Line | Java | Scala | Spark consumers |
+|---|---|---|---|
+| 5.x | 21 or newer | 2.13 | 4.3.x |
+| 4.x | 11 or newer | 2.13 | 3.5.x |
+
+The two lines are not binary compatible, because json4s types are part of the
+public API and the two Spark versions bundle incompatible json4s releases. See
+the [4.x to 5.0.0 migration guide](docs/migration/4.x-to-5.0.0.md), the
 [changelog](CHANGELOG.md), and the
-[MiMa reconciliation](docs/compatibility/mima-3.3-reconciliation.md).
+[MiMa reconciliation](docs/compatibility/mima-4.0.1-reconciliation.md).
+
+Version 4.0.0 contained major API changes and module moves from the 3.x
+monorepo line; applications still on 3.x start with the
+[3.x to 4.0.0 migration guide](docs/migration/3.x-to-4.0.0.md).
 
 All coordinates release together at one version. Within a major line, minors
 are additive and backward binary-compatible and patches are fixes only;

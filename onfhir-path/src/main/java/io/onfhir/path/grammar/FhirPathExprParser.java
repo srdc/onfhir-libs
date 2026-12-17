@@ -1,4 +1,4 @@
-// Generated from FhirPathExpr.g4 by ANTLR 4.7
+// Generated from FhirPathExpr.g4 by ANTLR 4.13.1
 package io.onfhir.path.grammar;
 import org.antlr.v4.runtime.atn.*;
 import org.antlr.v4.runtime.dfa.DFA;
@@ -9,9 +9,9 @@ import java.util.List;
 import java.util.Iterator;
 import java.util.ArrayList;
 
-@SuppressWarnings({"all", "warnings", "unchecked", "unused", "cast"})
+@SuppressWarnings({"all", "warnings", "unchecked", "unused", "cast", "CheckReturnValue"})
 public class FhirPathExprParser extends Parser {
-	static { RuntimeMetaData.checkVersion("4.7", RuntimeMetaData.VERSION); }
+	static { RuntimeMetaData.checkVersion("4.13.1", RuntimeMetaData.VERSION); }
 
 	protected static final DFA[] _decisionToDFA;
 	protected static final PredictionContextCache _sharedContextCache =
@@ -31,29 +31,38 @@ public class FhirPathExprParser extends Parser {
 		RULE_invocation = 4, RULE_function = 5, RULE_functionName = 6, RULE_paramList = 7, 
 		RULE_quantity = 8, RULE_unit = 9, RULE_dateTimePrecision = 10, RULE_pluralDateTimePrecision = 11, 
 		RULE_typeSpecifier = 12, RULE_qualifiedIdentifier = 13, RULE_identifier = 14;
-	public static final String[] ruleNames = {
-		"expression", "term", "literal", "externalConstant", "invocation", "function", 
-		"functionName", "paramList", "quantity", "unit", "dateTimePrecision", 
-		"pluralDateTimePrecision", "typeSpecifier", "qualifiedIdentifier", "identifier"
-	};
+	private static String[] makeRuleNames() {
+		return new String[] {
+			"expression", "term", "literal", "externalConstant", "invocation", "function", 
+			"functionName", "paramList", "quantity", "unit", "dateTimePrecision", 
+			"pluralDateTimePrecision", "typeSpecifier", "qualifiedIdentifier", "identifier"
+		};
+	}
+	public static final String[] ruleNames = makeRuleNames();
 
-	private static final String[] _LITERAL_NAMES = {
-		null, "'.'", "'['", "']'", "'+'", "'-'", "'*'", "'/'", "'div'", "'mod'", 
-		"'&'", "'|'", "'<='", "'<'", "'>'", "'>='", "'is'", "'as'", "'='", "'~'", 
-		"'!='", "'!~'", "'in'", "'contains'", "'and'", "'or'", "'xor'", "'implies'", 
-		"'('", "')'", "'{'", "'}'", "'true'", "'false'", "'%'", "'$this'", "'$index'", 
-		"'$total'", "':'", "','", "'year'", "'month'", "'week'", "'day'", "'hour'", 
-		"'minute'", "'second'", "'millisecond'", "'years'", "'months'", "'weeks'", 
-		"'days'", "'hours'", "'minutes'", "'seconds'", "'milliseconds'"
-	};
-	private static final String[] _SYMBOLIC_NAMES = {
-		null, null, null, null, null, null, null, null, null, null, null, null, 
-		null, null, null, null, null, null, null, null, null, null, null, null, 
-		null, null, null, null, null, null, null, null, null, null, null, null, 
-		null, null, null, null, null, null, null, null, null, null, null, null, 
-		null, null, null, null, null, null, null, null, "DATETIME", "TIME", "IDENTIFIER", 
-		"QUOTEDIDENTIFIER", "STRING", "NUMBER", "WS", "COMMENT", "LINE_COMMENT"
-	};
+	private static String[] makeLiteralNames() {
+		return new String[] {
+			null, "'.'", "'['", "']'", "'+'", "'-'", "'*'", "'/'", "'div'", "'mod'", 
+			"'&'", "'|'", "'<='", "'<'", "'>'", "'>='", "'is'", "'as'", "'='", "'~'", 
+			"'!='", "'!~'", "'in'", "'contains'", "'and'", "'or'", "'xor'", "'implies'", 
+			"'('", "')'", "'{'", "'}'", "'true'", "'false'", "'%'", "'$this'", "'$index'", 
+			"'$total'", "':'", "','", "'year'", "'month'", "'week'", "'day'", "'hour'", 
+			"'minute'", "'second'", "'millisecond'", "'years'", "'months'", "'weeks'", 
+			"'days'", "'hours'", "'minutes'", "'seconds'", "'milliseconds'"
+		};
+	}
+	private static final String[] _LITERAL_NAMES = makeLiteralNames();
+	private static String[] makeSymbolicNames() {
+		return new String[] {
+			null, null, null, null, null, null, null, null, null, null, null, null, 
+			null, null, null, null, null, null, null, null, null, null, null, null, 
+			null, null, null, null, null, null, null, null, null, null, null, null, 
+			null, null, null, null, null, null, null, null, null, null, null, null, 
+			null, null, null, null, null, null, null, null, "DATETIME", "TIME", "IDENTIFIER", 
+			"QUOTEDIDENTIFIER", "STRING", "NUMBER", "WS", "COMMENT", "LINE_COMMENT"
+		};
+	}
+	private static final String[] _SYMBOLIC_NAMES = makeSymbolicNames();
 	public static final Vocabulary VOCABULARY = new VocabularyImpl(_LITERAL_NAMES, _SYMBOLIC_NAMES);
 
 	/**
@@ -103,6 +112,8 @@ public class FhirPathExprParser extends Parser {
 		super(input);
 		_interp = new ParserATNSimulator(this,_ATN,_decisionToDFA,_sharedContextCache);
 	}
+
+	@SuppressWarnings("CheckReturnValue")
 	public static class ExpressionContext extends ParserRuleContext {
 		public ExpressionContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -114,6 +125,7 @@ public class FhirPathExprParser extends Parser {
 			super.copyFrom(ctx);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class IndexerExpressionContext extends ExpressionContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -136,6 +148,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class PolarityExpressionContext extends ExpressionContext {
 		public ExpressionContext expression() {
 			return getRuleContext(ExpressionContext.class,0);
@@ -155,6 +168,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class AdditiveExpressionContext extends ExpressionContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -177,6 +191,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class MultiplicativeExpressionContext extends ExpressionContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -199,6 +214,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class UnionExpressionContext extends ExpressionContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -221,6 +237,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class OrExpressionContext extends ExpressionContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -243,6 +260,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class AndExpressionContext extends ExpressionContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -265,6 +283,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class MembershipExpressionContext extends ExpressionContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -287,6 +306,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class InequalityExpressionContext extends ExpressionContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -309,6 +329,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class InvocationExpressionContext extends ExpressionContext {
 		public ExpressionContext expression() {
 			return getRuleContext(ExpressionContext.class,0);
@@ -331,6 +352,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class EqualityExpressionContext extends ExpressionContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -353,6 +375,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class ImpliesExpressionContext extends ExpressionContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -375,6 +398,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class TermExpressionContext extends ExpressionContext {
 		public TermContext term() {
 			return getRuleContext(TermContext.class,0);
@@ -394,6 +418,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class TypeExpressionContext extends ExpressionContext {
 		public ExpressionContext expression() {
 			return getRuleContext(ExpressionContext.class,0);
@@ -488,7 +513,7 @@ public class FhirPathExprParser extends Parser {
 			setState(76);
 			_errHandler.sync(this);
 			_alt = getInterpreter().adaptivePredict(_input,2,_ctx);
-			while ( _alt!=2 && _alt!= ATN.INVALID_ALT_NUMBER ) {
+			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					if ( _parseListeners!=null ) triggerExitRuleEvent();
 					_prevctx = _localctx;
@@ -504,7 +529,7 @@ public class FhirPathExprParser extends Parser {
 						if (!(precpred(_ctx, 10))) throw new FailedPredicateException(this, "precpred(_ctx, 10)");
 						setState(37);
 						_la = _input.LA(1);
-						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__5) | (1L << T__6) | (1L << T__7) | (1L << T__8))) != 0)) ) {
+						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 960L) != 0)) ) {
 						_errHandler.recoverInline(this);
 						}
 						else {
@@ -524,7 +549,7 @@ public class FhirPathExprParser extends Parser {
 						if (!(precpred(_ctx, 9))) throw new FailedPredicateException(this, "precpred(_ctx, 9)");
 						setState(40);
 						_la = _input.LA(1);
-						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__3) | (1L << T__4) | (1L << T__9))) != 0)) ) {
+						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 1072L) != 0)) ) {
 						_errHandler.recoverInline(this);
 						}
 						else {
@@ -556,7 +581,7 @@ public class FhirPathExprParser extends Parser {
 						if (!(precpred(_ctx, 7))) throw new FailedPredicateException(this, "precpred(_ctx, 7)");
 						setState(46);
 						_la = _input.LA(1);
-						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__11) | (1L << T__12) | (1L << T__13) | (1L << T__14))) != 0)) ) {
+						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 61440L) != 0)) ) {
 						_errHandler.recoverInline(this);
 						}
 						else {
@@ -576,7 +601,7 @@ public class FhirPathExprParser extends Parser {
 						if (!(precpred(_ctx, 5))) throw new FailedPredicateException(this, "precpred(_ctx, 5)");
 						setState(49);
 						_la = _input.LA(1);
-						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__17) | (1L << T__18) | (1L << T__19) | (1L << T__20))) != 0)) ) {
+						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 3932160L) != 0)) ) {
 						_errHandler.recoverInline(this);
 						}
 						else {
@@ -718,6 +743,7 @@ public class FhirPathExprParser extends Parser {
 		return _localctx;
 	}
 
+	@SuppressWarnings("CheckReturnValue")
 	public static class TermContext extends ParserRuleContext {
 		public TermContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -729,6 +755,7 @@ public class FhirPathExprParser extends Parser {
 			super.copyFrom(ctx);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class ExternalConstantTermContext extends TermContext {
 		public ExternalConstantContext externalConstant() {
 			return getRuleContext(ExternalConstantContext.class,0);
@@ -748,6 +775,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class LiteralTermContext extends TermContext {
 		public LiteralContext literal() {
 			return getRuleContext(LiteralContext.class,0);
@@ -767,6 +795,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class ParenthesizedTermContext extends TermContext {
 		public ExpressionContext expression() {
 			return getRuleContext(ExpressionContext.class,0);
@@ -786,6 +815,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class InvocationTermContext extends TermContext {
 		public InvocationContext invocation() {
 			return getRuleContext(InvocationContext.class,0);
@@ -876,6 +906,7 @@ public class FhirPathExprParser extends Parser {
 		return _localctx;
 	}
 
+	@SuppressWarnings("CheckReturnValue")
 	public static class LiteralContext extends ParserRuleContext {
 		public LiteralContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -887,6 +918,7 @@ public class FhirPathExprParser extends Parser {
 			super.copyFrom(ctx);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class TimeLiteralContext extends LiteralContext {
 		public TerminalNode TIME() { return getToken(FhirPathExprParser.TIME, 0); }
 		public TimeLiteralContext(LiteralContext ctx) { copyFrom(ctx); }
@@ -904,6 +936,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class NullLiteralContext extends LiteralContext {
 		public NullLiteralContext(LiteralContext ctx) { copyFrom(ctx); }
 		@Override
@@ -920,6 +953,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class DateTimeLiteralContext extends LiteralContext {
 		public TerminalNode DATETIME() { return getToken(FhirPathExprParser.DATETIME, 0); }
 		public DateTimeLiteralContext(LiteralContext ctx) { copyFrom(ctx); }
@@ -937,6 +971,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class StringLiteralContext extends LiteralContext {
 		public TerminalNode STRING() { return getToken(FhirPathExprParser.STRING, 0); }
 		public StringLiteralContext(LiteralContext ctx) { copyFrom(ctx); }
@@ -954,6 +989,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class BooleanLiteralContext extends LiteralContext {
 		public BooleanLiteralContext(LiteralContext ctx) { copyFrom(ctx); }
 		@Override
@@ -970,6 +1006,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class NumberLiteralContext extends LiteralContext {
 		public TerminalNode NUMBER() { return getToken(FhirPathExprParser.NUMBER, 0); }
 		public NumberLiteralContext(LiteralContext ctx) { copyFrom(ctx); }
@@ -987,6 +1024,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class QuantityLiteralContext extends LiteralContext {
 		public QuantityContext quantity() {
 			return getRuleContext(QuantityContext.class,0);
@@ -1094,6 +1132,7 @@ public class FhirPathExprParser extends Parser {
 		return _localctx;
 	}
 
+	@SuppressWarnings("CheckReturnValue")
 	public static class ExternalConstantContext extends ParserRuleContext {
 		public IdentifierContext identifier() {
 			return getRuleContext(IdentifierContext.class,0);
@@ -1140,6 +1179,7 @@ public class FhirPathExprParser extends Parser {
 		return _localctx;
 	}
 
+	@SuppressWarnings("CheckReturnValue")
 	public static class InvocationContext extends ParserRuleContext {
 		public InvocationContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -1151,6 +1191,7 @@ public class FhirPathExprParser extends Parser {
 			super.copyFrom(ctx);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class TotalInvocationContext extends InvocationContext {
 		public TotalInvocationContext(InvocationContext ctx) { copyFrom(ctx); }
 		@Override
@@ -1167,6 +1208,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class ThisInvocationContext extends InvocationContext {
 		public ThisInvocationContext(InvocationContext ctx) { copyFrom(ctx); }
 		@Override
@@ -1183,6 +1225,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class IndexInvocationContext extends InvocationContext {
 		public IndexInvocationContext(InvocationContext ctx) { copyFrom(ctx); }
 		@Override
@@ -1199,6 +1242,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class FunctionInvocationContext extends InvocationContext {
 		public FunctionContext function() {
 			return getRuleContext(FunctionContext.class,0);
@@ -1218,6 +1262,7 @@ public class FhirPathExprParser extends Parser {
 			else return visitor.visitChildren(this);
 		}
 	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class MemberInvocationContext extends InvocationContext {
 		public IdentifierContext identifier() {
 			return getRuleContext(IdentifierContext.class,0);
@@ -1298,6 +1343,7 @@ public class FhirPathExprParser extends Parser {
 		return _localctx;
 	}
 
+	@SuppressWarnings("CheckReturnValue")
 	public static class FunctionContext extends ParserRuleContext {
 		public FunctionNameContext functionName() {
 			return getRuleContext(FunctionNameContext.class,0);
@@ -1338,7 +1384,7 @@ public class FhirPathExprParser extends Parser {
 			setState(111);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__3) | (1L << T__4) | (1L << T__15) | (1L << T__16) | (1L << T__27) | (1L << T__29) | (1L << T__31) | (1L << T__32) | (1L << T__33) | (1L << T__34) | (1L << T__35) | (1L << T__36) | (1L << DATETIME) | (1L << TIME) | (1L << IDENTIFIER) | (1L << QUOTEDIDENTIFIER) | (1L << STRING) | (1L << NUMBER))) != 0)) {
+			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 4539628696314773552L) != 0)) {
 				{
 				setState(110);
 				paramList();
@@ -1360,6 +1406,7 @@ public class FhirPathExprParser extends Parser {
 		return _localctx;
 	}
 
+	@SuppressWarnings("CheckReturnValue")
 	public static class FunctionNameContext extends ParserRuleContext {
 		public List<IdentifierContext> identifier() {
 			return getRuleContexts(IdentifierContext.class);
@@ -1424,6 +1471,7 @@ public class FhirPathExprParser extends Parser {
 		return _localctx;
 	}
 
+	@SuppressWarnings("CheckReturnValue")
 	public static class ParamListContext extends ParserRuleContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -1488,6 +1536,7 @@ public class FhirPathExprParser extends Parser {
 		return _localctx;
 	}
 
+	@SuppressWarnings("CheckReturnValue")
 	public static class QuantityContext extends ParserRuleContext {
 		public TerminalNode NUMBER() { return getToken(FhirPathExprParser.NUMBER, 0); }
 		public UnitContext unit() {
@@ -1543,6 +1592,7 @@ public class FhirPathExprParser extends Parser {
 		return _localctx;
 	}
 
+	@SuppressWarnings("CheckReturnValue")
 	public static class UnitContext extends ParserRuleContext {
 		public DateTimePrecisionContext dateTimePrecision() {
 			return getRuleContext(DateTimePrecisionContext.class,0);
@@ -1627,6 +1677,7 @@ public class FhirPathExprParser extends Parser {
 		return _localctx;
 	}
 
+	@SuppressWarnings("CheckReturnValue")
 	public static class DateTimePrecisionContext extends ParserRuleContext {
 		public DateTimePrecisionContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -1656,7 +1707,7 @@ public class FhirPathExprParser extends Parser {
 			{
 			setState(139);
 			_la = _input.LA(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__39) | (1L << T__40) | (1L << T__41) | (1L << T__42) | (1L << T__43) | (1L << T__44) | (1L << T__45) | (1L << T__46))) != 0)) ) {
+			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 280375465082880L) != 0)) ) {
 			_errHandler.recoverInline(this);
 			}
 			else {
@@ -1677,6 +1728,7 @@ public class FhirPathExprParser extends Parser {
 		return _localctx;
 	}
 
+	@SuppressWarnings("CheckReturnValue")
 	public static class PluralDateTimePrecisionContext extends ParserRuleContext {
 		public PluralDateTimePrecisionContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -1706,7 +1758,7 @@ public class FhirPathExprParser extends Parser {
 			{
 			setState(141);
 			_la = _input.LA(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__47) | (1L << T__48) | (1L << T__49) | (1L << T__50) | (1L << T__51) | (1L << T__52) | (1L << T__53) | (1L << T__54))) != 0)) ) {
+			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 71776119061217280L) != 0)) ) {
 			_errHandler.recoverInline(this);
 			}
 			else {
@@ -1727,6 +1779,7 @@ public class FhirPathExprParser extends Parser {
 		return _localctx;
 	}
 
+	@SuppressWarnings("CheckReturnValue")
 	public static class TypeSpecifierContext extends ParserRuleContext {
 		public QualifiedIdentifierContext qualifiedIdentifier() {
 			return getRuleContext(QualifiedIdentifierContext.class,0);
@@ -1771,6 +1824,7 @@ public class FhirPathExprParser extends Parser {
 		return _localctx;
 	}
 
+	@SuppressWarnings("CheckReturnValue")
 	public static class QualifiedIdentifierContext extends ParserRuleContext {
 		public List<IdentifierContext> identifier() {
 			return getRuleContexts(IdentifierContext.class);
@@ -1809,7 +1863,7 @@ public class FhirPathExprParser extends Parser {
 			setState(150);
 			_errHandler.sync(this);
 			_alt = getInterpreter().adaptivePredict(_input,11,_ctx);
-			while ( _alt!=2 && _alt!= ATN.INVALID_ALT_NUMBER ) {
+			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					{
 					{
@@ -1837,6 +1891,7 @@ public class FhirPathExprParser extends Parser {
 		return _localctx;
 	}
 
+	@SuppressWarnings("CheckReturnValue")
 	public static class IdentifierContext extends ParserRuleContext {
 		public TerminalNode IDENTIFIER() { return getToken(FhirPathExprParser.IDENTIFIER, 0); }
 		public TerminalNode QUOTEDIDENTIFIER() { return getToken(FhirPathExprParser.QUOTEDIDENTIFIER, 0); }
@@ -1868,7 +1923,7 @@ public class FhirPathExprParser extends Parser {
 			{
 			setState(153);
 			_la = _input.LA(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__15) | (1L << T__16) | (1L << IDENTIFIER) | (1L << QUOTEDIDENTIFIER))) != 0)) ) {
+			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 864691128455331840L) != 0)) ) {
 			_errHandler.recoverInline(this);
 			}
 			else {
@@ -1927,52 +1982,103 @@ public class FhirPathExprParser extends Parser {
 	}
 
 	public static final String _serializedATN =
-		"\3\u608b\ua72a\u8133\ub9ed\u417c\u3be7\u7786\u5964\3B\u009e\4\2\t\2\4"+
-		"\3\t\3\4\4\t\4\4\5\t\5\4\6\t\6\4\7\t\7\4\b\t\b\4\t\t\t\4\n\t\n\4\13\t"+
-		"\13\4\f\t\f\4\r\t\r\4\16\t\16\4\17\t\17\4\20\t\20\3\2\3\2\3\2\3\2\5\2"+
-		"%\n\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2"+
-		"\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3\2\3"+
-		"\2\3\2\3\2\3\2\3\2\7\2M\n\2\f\2\16\2P\13\2\3\3\3\3\3\3\3\3\3\3\3\3\3\3"+
-		"\5\3Y\n\3\3\4\3\4\3\4\3\4\3\4\3\4\3\4\3\4\5\4c\n\4\3\5\3\5\3\5\3\6\3\6"+
-		"\3\6\3\6\3\6\5\6m\n\6\3\7\3\7\3\7\5\7r\n\7\3\7\3\7\3\b\3\b\3\b\3\b\3\b"+
-		"\5\b{\n\b\3\t\3\t\3\t\7\t\u0080\n\t\f\t\16\t\u0083\13\t\3\n\3\n\5\n\u0087"+
-		"\n\n\3\13\3\13\3\13\5\13\u008c\n\13\3\f\3\f\3\r\3\r\3\16\3\16\3\17\3\17"+
-		"\3\17\7\17\u0097\n\17\f\17\16\17\u009a\13\17\3\20\3\20\3\20\2\3\2\21\2"+
-		"\4\6\b\n\f\16\20\22\24\26\30\32\34\36\2\16\3\2\6\7\3\2\b\13\4\2\6\7\f"+
-		"\f\3\2\16\21\3\2\24\27\3\2\30\31\3\2\33\34\3\2\22\23\3\2\"#\3\2*\61\3"+
-		"\2\629\4\2\22\23<=\2\u00af\2$\3\2\2\2\4X\3\2\2\2\6b\3\2\2\2\bd\3\2\2\2"+
-		"\nl\3\2\2\2\fn\3\2\2\2\16z\3\2\2\2\20|\3\2\2\2\22\u0084\3\2\2\2\24\u008b"+
-		"\3\2\2\2\26\u008d\3\2\2\2\30\u008f\3\2\2\2\32\u0091\3\2\2\2\34\u0093\3"+
-		"\2\2\2\36\u009b\3\2\2\2 !\b\2\1\2!%\5\4\3\2\"#\t\2\2\2#%\5\2\2\r$ \3\2"+
-		"\2\2$\"\3\2\2\2%N\3\2\2\2&\'\f\f\2\2\'(\t\3\2\2(M\5\2\2\r)*\f\13\2\2*"+
-		"+\t\4\2\2+M\5\2\2\f,-\f\n\2\2-.\7\r\2\2.M\5\2\2\13/\60\f\t\2\2\60\61\t"+
-		"\5\2\2\61M\5\2\2\n\62\63\f\7\2\2\63\64\t\6\2\2\64M\5\2\2\b\65\66\f\6\2"+
-		"\2\66\67\t\7\2\2\67M\5\2\2\789\f\5\2\29:\7\32\2\2:M\5\2\2\6;<\f\4\2\2"+
-		"<=\t\b\2\2=M\5\2\2\5>?\f\3\2\2?@\7\35\2\2@M\5\2\2\4AB\f\17\2\2BC\7\3\2"+
-		"\2CM\5\n\6\2DE\f\16\2\2EF\7\4\2\2FG\5\2\2\2GH\7\5\2\2HM\3\2\2\2IJ\f\b"+
-		"\2\2JK\t\t\2\2KM\5\32\16\2L&\3\2\2\2L)\3\2\2\2L,\3\2\2\2L/\3\2\2\2L\62"+
-		"\3\2\2\2L\65\3\2\2\2L8\3\2\2\2L;\3\2\2\2L>\3\2\2\2LA\3\2\2\2LD\3\2\2\2"+
-		"LI\3\2\2\2MP\3\2\2\2NL\3\2\2\2NO\3\2\2\2O\3\3\2\2\2PN\3\2\2\2QY\5\n\6"+
-		"\2RY\5\6\4\2SY\5\b\5\2TU\7\36\2\2UV\5\2\2\2VW\7\37\2\2WY\3\2\2\2XQ\3\2"+
-		"\2\2XR\3\2\2\2XS\3\2\2\2XT\3\2\2\2Y\5\3\2\2\2Z[\7 \2\2[c\7!\2\2\\c\t\n"+
-		"\2\2]c\7>\2\2^c\7?\2\2_c\7:\2\2`c\7;\2\2ac\5\22\n\2bZ\3\2\2\2b\\\3\2\2"+
-		"\2b]\3\2\2\2b^\3\2\2\2b_\3\2\2\2b`\3\2\2\2ba\3\2\2\2c\7\3\2\2\2de\7$\2"+
-		"\2ef\5\36\20\2f\t\3\2\2\2gm\5\36\20\2hm\5\f\7\2im\7%\2\2jm\7&\2\2km\7"+
-		"\'\2\2lg\3\2\2\2lh\3\2\2\2li\3\2\2\2lj\3\2\2\2lk\3\2\2\2m\13\3\2\2\2n"+
-		"o\5\16\b\2oq\7\36\2\2pr\5\20\t\2qp\3\2\2\2qr\3\2\2\2rs\3\2\2\2st\7\37"+
-		"\2\2t\r\3\2\2\2u{\5\36\20\2vw\5\36\20\2wx\7(\2\2xy\5\36\20\2y{\3\2\2\2"+
-		"zu\3\2\2\2zv\3\2\2\2{\17\3\2\2\2|\u0081\5\2\2\2}~\7)\2\2~\u0080\5\2\2"+
-		"\2\177}\3\2\2\2\u0080\u0083\3\2\2\2\u0081\177\3\2\2\2\u0081\u0082\3\2"+
-		"\2\2\u0082\21\3\2\2\2\u0083\u0081\3\2\2\2\u0084\u0086\7?\2\2\u0085\u0087"+
-		"\5\24\13\2\u0086\u0085\3\2\2\2\u0086\u0087\3\2\2\2\u0087\23\3\2\2\2\u0088"+
-		"\u008c\5\26\f\2\u0089\u008c\5\30\r\2\u008a\u008c\7>\2\2\u008b\u0088\3"+
-		"\2\2\2\u008b\u0089\3\2\2\2\u008b\u008a\3\2\2\2\u008c\25\3\2\2\2\u008d"+
-		"\u008e\t\13\2\2\u008e\27\3\2\2\2\u008f\u0090\t\f\2\2\u0090\31\3\2\2\2"+
-		"\u0091\u0092\5\34\17\2\u0092\33\3\2\2\2\u0093\u0098\5\36\20\2\u0094\u0095"+
-		"\7\3\2\2\u0095\u0097\5\36\20\2\u0096\u0094\3\2\2\2\u0097\u009a\3\2\2\2"+
-		"\u0098\u0096\3\2\2\2\u0098\u0099\3\2\2\2\u0099\35\3\2\2\2\u009a\u0098"+
-		"\3\2\2\2\u009b\u009c\t\r\2\2\u009c\37\3\2\2\2\16$LNXblqz\u0081\u0086\u008b"+
-		"\u0098";
+		"\u0004\u0001@\u009c\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002"+
+		"\u0002\u0007\u0002\u0002\u0003\u0007\u0003\u0002\u0004\u0007\u0004\u0002"+
+		"\u0005\u0007\u0005\u0002\u0006\u0007\u0006\u0002\u0007\u0007\u0007\u0002"+
+		"\b\u0007\b\u0002\t\u0007\t\u0002\n\u0007\n\u0002\u000b\u0007\u000b\u0002"+
+		"\f\u0007\f\u0002\r\u0007\r\u0002\u000e\u0007\u000e\u0001\u0000\u0001\u0000"+
+		"\u0001\u0000\u0001\u0000\u0003\u0000#\b\u0000\u0001\u0000\u0001\u0000"+
+		"\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000"+
+		"\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000"+
+		"\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000"+
+		"\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000"+
+		"\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000"+
+		"\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000"+
+		"\u0005\u0000K\b\u0000\n\u0000\f\u0000N\t\u0000\u0001\u0001\u0001\u0001"+
+		"\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0003\u0001"+
+		"W\b\u0001\u0001\u0002\u0001\u0002\u0001\u0002\u0001\u0002\u0001\u0002"+
+		"\u0001\u0002\u0001\u0002\u0001\u0002\u0003\u0002a\b\u0002\u0001\u0003"+
+		"\u0001\u0003\u0001\u0003\u0001\u0004\u0001\u0004\u0001\u0004\u0001\u0004"+
+		"\u0001\u0004\u0003\u0004k\b\u0004\u0001\u0005\u0001\u0005\u0001\u0005"+
+		"\u0003\u0005p\b\u0005\u0001\u0005\u0001\u0005\u0001\u0006\u0001\u0006"+
+		"\u0001\u0006\u0001\u0006\u0001\u0006\u0003\u0006y\b\u0006\u0001\u0007"+
+		"\u0001\u0007\u0001\u0007\u0005\u0007~\b\u0007\n\u0007\f\u0007\u0081\t"+
+		"\u0007\u0001\b\u0001\b\u0003\b\u0085\b\b\u0001\t\u0001\t\u0001\t\u0003"+
+		"\t\u008a\b\t\u0001\n\u0001\n\u0001\u000b\u0001\u000b\u0001\f\u0001\f\u0001"+
+		"\r\u0001\r\u0001\r\u0005\r\u0095\b\r\n\r\f\r\u0098\t\r\u0001\u000e\u0001"+
+		"\u000e\u0001\u000e\u0000\u0001\u0000\u000f\u0000\u0002\u0004\u0006\b\n"+
+		"\f\u000e\u0010\u0012\u0014\u0016\u0018\u001a\u001c\u0000\f\u0001\u0000"+
+		"\u0004\u0005\u0001\u0000\u0006\t\u0002\u0000\u0004\u0005\n\n\u0001\u0000"+
+		"\f\u000f\u0001\u0000\u0012\u0015\u0001\u0000\u0016\u0017\u0001\u0000\u0019"+
+		"\u001a\u0001\u0000\u0010\u0011\u0001\u0000 !\u0001\u0000(/\u0001\u0000"+
+		"07\u0002\u0000\u0010\u0011:;\u00ad\u0000\"\u0001\u0000\u0000\u0000\u0002"+
+		"V\u0001\u0000\u0000\u0000\u0004`\u0001\u0000\u0000\u0000\u0006b\u0001"+
+		"\u0000\u0000\u0000\bj\u0001\u0000\u0000\u0000\nl\u0001\u0000\u0000\u0000"+
+		"\fx\u0001\u0000\u0000\u0000\u000ez\u0001\u0000\u0000\u0000\u0010\u0082"+
+		"\u0001\u0000\u0000\u0000\u0012\u0089\u0001\u0000\u0000\u0000\u0014\u008b"+
+		"\u0001\u0000\u0000\u0000\u0016\u008d\u0001\u0000\u0000\u0000\u0018\u008f"+
+		"\u0001\u0000\u0000\u0000\u001a\u0091\u0001\u0000\u0000\u0000\u001c\u0099"+
+		"\u0001\u0000\u0000\u0000\u001e\u001f\u0006\u0000\uffff\uffff\u0000\u001f"+
+		"#\u0003\u0002\u0001\u0000 !\u0007\u0000\u0000\u0000!#\u0003\u0000\u0000"+
+		"\u000b\"\u001e\u0001\u0000\u0000\u0000\" \u0001\u0000\u0000\u0000#L\u0001"+
+		"\u0000\u0000\u0000$%\n\n\u0000\u0000%&\u0007\u0001\u0000\u0000&K\u0003"+
+		"\u0000\u0000\u000b\'(\n\t\u0000\u0000()\u0007\u0002\u0000\u0000)K\u0003"+
+		"\u0000\u0000\n*+\n\b\u0000\u0000+,\u0005\u000b\u0000\u0000,K\u0003\u0000"+
+		"\u0000\t-.\n\u0007\u0000\u0000./\u0007\u0003\u0000\u0000/K\u0003\u0000"+
+		"\u0000\b01\n\u0005\u0000\u000012\u0007\u0004\u0000\u00002K\u0003\u0000"+
+		"\u0000\u000634\n\u0004\u0000\u000045\u0007\u0005\u0000\u00005K\u0003\u0000"+
+		"\u0000\u000567\n\u0003\u0000\u000078\u0005\u0018\u0000\u00008K\u0003\u0000"+
+		"\u0000\u00049:\n\u0002\u0000\u0000:;\u0007\u0006\u0000\u0000;K\u0003\u0000"+
+		"\u0000\u0003<=\n\u0001\u0000\u0000=>\u0005\u001b\u0000\u0000>K\u0003\u0000"+
+		"\u0000\u0002?@\n\r\u0000\u0000@A\u0005\u0001\u0000\u0000AK\u0003\b\u0004"+
+		"\u0000BC\n\f\u0000\u0000CD\u0005\u0002\u0000\u0000DE\u0003\u0000\u0000"+
+		"\u0000EF\u0005\u0003\u0000\u0000FK\u0001\u0000\u0000\u0000GH\n\u0006\u0000"+
+		"\u0000HI\u0007\u0007\u0000\u0000IK\u0003\u0018\f\u0000J$\u0001\u0000\u0000"+
+		"\u0000J\'\u0001\u0000\u0000\u0000J*\u0001\u0000\u0000\u0000J-\u0001\u0000"+
+		"\u0000\u0000J0\u0001\u0000\u0000\u0000J3\u0001\u0000\u0000\u0000J6\u0001"+
+		"\u0000\u0000\u0000J9\u0001\u0000\u0000\u0000J<\u0001\u0000\u0000\u0000"+
+		"J?\u0001\u0000\u0000\u0000JB\u0001\u0000\u0000\u0000JG\u0001\u0000\u0000"+
+		"\u0000KN\u0001\u0000\u0000\u0000LJ\u0001\u0000\u0000\u0000LM\u0001\u0000"+
+		"\u0000\u0000M\u0001\u0001\u0000\u0000\u0000NL\u0001\u0000\u0000\u0000"+
+		"OW\u0003\b\u0004\u0000PW\u0003\u0004\u0002\u0000QW\u0003\u0006\u0003\u0000"+
+		"RS\u0005\u001c\u0000\u0000ST\u0003\u0000\u0000\u0000TU\u0005\u001d\u0000"+
+		"\u0000UW\u0001\u0000\u0000\u0000VO\u0001\u0000\u0000\u0000VP\u0001\u0000"+
+		"\u0000\u0000VQ\u0001\u0000\u0000\u0000VR\u0001\u0000\u0000\u0000W\u0003"+
+		"\u0001\u0000\u0000\u0000XY\u0005\u001e\u0000\u0000Ya\u0005\u001f\u0000"+
+		"\u0000Za\u0007\b\u0000\u0000[a\u0005<\u0000\u0000\\a\u0005=\u0000\u0000"+
+		"]a\u00058\u0000\u0000^a\u00059\u0000\u0000_a\u0003\u0010\b\u0000`X\u0001"+
+		"\u0000\u0000\u0000`Z\u0001\u0000\u0000\u0000`[\u0001\u0000\u0000\u0000"+
+		"`\\\u0001\u0000\u0000\u0000`]\u0001\u0000\u0000\u0000`^\u0001\u0000\u0000"+
+		"\u0000`_\u0001\u0000\u0000\u0000a\u0005\u0001\u0000\u0000\u0000bc\u0005"+
+		"\"\u0000\u0000cd\u0003\u001c\u000e\u0000d\u0007\u0001\u0000\u0000\u0000"+
+		"ek\u0003\u001c\u000e\u0000fk\u0003\n\u0005\u0000gk\u0005#\u0000\u0000"+
+		"hk\u0005$\u0000\u0000ik\u0005%\u0000\u0000je\u0001\u0000\u0000\u0000j"+
+		"f\u0001\u0000\u0000\u0000jg\u0001\u0000\u0000\u0000jh\u0001\u0000\u0000"+
+		"\u0000ji\u0001\u0000\u0000\u0000k\t\u0001\u0000\u0000\u0000lm\u0003\f"+
+		"\u0006\u0000mo\u0005\u001c\u0000\u0000np\u0003\u000e\u0007\u0000on\u0001"+
+		"\u0000\u0000\u0000op\u0001\u0000\u0000\u0000pq\u0001\u0000\u0000\u0000"+
+		"qr\u0005\u001d\u0000\u0000r\u000b\u0001\u0000\u0000\u0000sy\u0003\u001c"+
+		"\u000e\u0000tu\u0003\u001c\u000e\u0000uv\u0005&\u0000\u0000vw\u0003\u001c"+
+		"\u000e\u0000wy\u0001\u0000\u0000\u0000xs\u0001\u0000\u0000\u0000xt\u0001"+
+		"\u0000\u0000\u0000y\r\u0001\u0000\u0000\u0000z\u007f\u0003\u0000\u0000"+
+		"\u0000{|\u0005\'\u0000\u0000|~\u0003\u0000\u0000\u0000}{\u0001\u0000\u0000"+
+		"\u0000~\u0081\u0001\u0000\u0000\u0000\u007f}\u0001\u0000\u0000\u0000\u007f"+
+		"\u0080\u0001\u0000\u0000\u0000\u0080\u000f\u0001\u0000\u0000\u0000\u0081"+
+		"\u007f\u0001\u0000\u0000\u0000\u0082\u0084\u0005=\u0000\u0000\u0083\u0085"+
+		"\u0003\u0012\t\u0000\u0084\u0083\u0001\u0000\u0000\u0000\u0084\u0085\u0001"+
+		"\u0000\u0000\u0000\u0085\u0011\u0001\u0000\u0000\u0000\u0086\u008a\u0003"+
+		"\u0014\n\u0000\u0087\u008a\u0003\u0016\u000b\u0000\u0088\u008a\u0005<"+
+		"\u0000\u0000\u0089\u0086\u0001\u0000\u0000\u0000\u0089\u0087\u0001\u0000"+
+		"\u0000\u0000\u0089\u0088\u0001\u0000\u0000\u0000\u008a\u0013\u0001\u0000"+
+		"\u0000\u0000\u008b\u008c\u0007\t\u0000\u0000\u008c\u0015\u0001\u0000\u0000"+
+		"\u0000\u008d\u008e\u0007\n\u0000\u0000\u008e\u0017\u0001\u0000\u0000\u0000"+
+		"\u008f\u0090\u0003\u001a\r\u0000\u0090\u0019\u0001\u0000\u0000\u0000\u0091"+
+		"\u0096\u0003\u001c\u000e\u0000\u0092\u0093\u0005\u0001\u0000\u0000\u0093"+
+		"\u0095\u0003\u001c\u000e\u0000\u0094\u0092\u0001\u0000\u0000\u0000\u0095"+
+		"\u0098\u0001\u0000\u0000\u0000\u0096\u0094\u0001\u0000\u0000\u0000\u0096"+
+		"\u0097\u0001\u0000\u0000\u0000\u0097\u001b\u0001\u0000\u0000\u0000\u0098"+
+		"\u0096\u0001\u0000\u0000\u0000\u0099\u009a\u0007\u000b\u0000\u0000\u009a"+
+		"\u001d\u0001\u0000\u0000\u0000\f\"JLV`jox\u007f\u0084\u0089\u0096";
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());
 	static {

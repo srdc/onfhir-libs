@@ -1,23 +1,14 @@
 # Contributing
 
 Thank you for contributing to the onFHIR reusable libraries. Read `AGENTS.md`
-and the [3.x to 4.0.0 migration guide](docs/migration/3.x-to-4.0.0.md) before
-changing a public contract.
+and the [4.x to 5.0.0 migration guide](docs/migration/4.x-to-5.0.0.md) before
+changing a public contract. Building requires JDK 21.
 
-## Development certificate of origin
+## Licensing
 
-Every commit must carry a `Signed-off-by` trailer certifying the
-[Developer Certificate of Origin 1.1](https://developercertificate.org/).
-Add it with:
-
-```shell
-git commit -s
-```
-
-By signing off, you certify that you wrote the contribution or otherwise have
-the right to submit it under the project's applicable license. The historical
-contributor/IP approval for Apache-2.0 relicensing is recorded in
-`docs/release/library-relicensing-audit.md`.
+Contributions are accepted under the Apache License 2.0, as its section 5
+describes. The contributor approval for the Apache-2.0 relicensing is recorded
+in `docs/release/library-relicensing-audit.md`.
 
 ## Before submitting
 

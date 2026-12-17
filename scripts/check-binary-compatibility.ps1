@@ -1,19 +1,20 @@
-# Compares current reusable artifacts with the last public 4.0.0 release using
+# Compares current reusable artifacts with the last public 4.0.1 release using
 # MiMa CLI. Retargeted after every release (RELEASING.md section 5) so the
 # working tree is always measured against the newest published API instead of
-# an ageing one. Within the 4.x line the accepted baseline should therefore
-# contain only COMPATIBLE entries; a break belongs in a major release,
-# reconciled with a migration guide. ASCII-only for Windows PowerShell 5.1.
+# an ageing one. Within a major line the accepted baseline contains only
+# COMPATIBLE entries. The tree is now heading for 5.0.0, so the baseline also
+# holds that major's intended breaks, each reconciled with the migration guide.
+# ASCII-only for Windows PowerShell 5.1.
 
 param(
-    [string]$PreviousVersion = "4.0.0",
+    [string]$PreviousVersion = "4.0.1",
     [switch]$UpdateBaseline,
     [switch]$SkipBuild
 )
 
 $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$baseline = Join-Path $repoRoot "docs\compatibility\mima-4.0.0-accepted.txt"
+$baseline = Join-Path $repoRoot "docs\compatibility\mima-4.0.1-accepted.txt"
 $scratch = Join-Path ([IO.Path]::GetTempPath()) ("onfhir-mima-" + [Guid]::NewGuid().ToString("N"))
 $oldDir = Join-Path $scratch "old"
 New-Item -ItemType Directory -Path $oldDir -Force | Out-Null
@@ -37,7 +38,7 @@ $artifacts = [ordered]@{
     "onfhir-r5" = "onfhir-r5_2.13"
     "onfhir-stu3" = "onfhir-stu3_2.13"
 }
-# Empty against the 4.0.0 baseline: every published coordinate exists in it, so
+# Empty against the 4.0.1 baseline: every published coordinate exists in it, so
 # every one gets compared. An artifact listed here is SKIPPED rather than
 # checked, so only add one that genuinely has no counterpart in
 # $PreviousVersion - a stale entry silently stops checking that artifact for
@@ -58,7 +59,7 @@ try {
         "# MiMa accepted compatibility report",
         "# Baseline: io.onfhir reusable artifacts $PreviousVersion",
         "# Every reported break must have a corresponding migration-guide entry.",
-        "# Reconciliation: docs/compatibility/mima-4.0.0-reconciliation.md",
+        "# Reconciliation: docs/compatibility/mima-4.0.1-reconciliation.md",
         ""
     )
     foreach ($entry in $artifacts.GetEnumerator()) {

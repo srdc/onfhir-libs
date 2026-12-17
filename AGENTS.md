@@ -42,6 +42,11 @@ authorization.
 
 ## Local build notes
 
+- The build targets Java 21 and stops on an older JDK; point `JAVA_HOME` at
+  JDK 21.
+- Scala, json4s, Jackson and ANTLR are pinned to the line Apache Spark 4.3
+  bundles, for the reasons given beside each property in the root `pom.xml`.
+  Do not bump them on their own.
 - This repository may be worked on by parallel sessions: check `git log`
   before assuming the state of the tree.
 - Module-scoped builds need `-am` while the working tree is ahead of

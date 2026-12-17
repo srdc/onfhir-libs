@@ -7,7 +7,7 @@ coordinate: `io.onfhir:onfhir-client_2.13`.
 Principal APIs are `OnFhirNetworkClient`, `IOnFhirClient`, `BaseFhirClient`,
 the interaction-specific request builders, bundle wrappers, authentication
 interceptors, and the `TerminologyServiceClient` and `IdentityServiceClient`
-service facades. It depends on Common and Path. It uses the JDK 11+
+service facades. It depends on Common and Path. It uses the JDK's
 `java.net.http.HttpClient`; it does not depend on Akka/Pekko, start a server,
 perform persistence, or validate resources against profiles.
 
@@ -18,7 +18,7 @@ STU3 endpoints alike.
 
 ## Installation
 
-Requires JDK 11 or newer and Scala 2.13.
+Requires JDK 21 or newer and Scala 2.13.
 
 Maven:
 
@@ -26,14 +26,14 @@ Maven:
 <dependency>
     <groupId>io.onfhir</groupId>
     <artifactId>onfhir-client_2.13</artifactId>
-    <version>4.0.0</version>
+    <version>5.0.0</version>
 </dependency>
 ```
 
 sbt:
 
 ```scala
-libraryDependencies += "io.onfhir" %% "onfhir-client" % "4.0.0"
+libraryDependencies += "io.onfhir" %% "onfhir-client" % "5.0.0"
 ```
 
 ## Getting started

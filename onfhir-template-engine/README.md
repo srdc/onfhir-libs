@@ -61,7 +61,7 @@ Scala 2.13 binary-version suffix:
 <dependency>
   <groupId>io.onfhir</groupId>
   <artifactId>onfhir-template-engine_2.13</artifactId>
-  <version>4.0.0</version>
+  <version>5.0.0</version>
 </dependency>
 ```
 

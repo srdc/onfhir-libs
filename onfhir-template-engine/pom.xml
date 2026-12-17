@@ -47,6 +47,16 @@
             <artifactId>json4s-jackson_${scala.binary.version}</artifactId>
             <version>${json4s.version}</version>
         </dependency>
+        <!-- Declared so that consumers resolve it too: json4s brings an older
+             Jackson. See jackson.version in the parent POM. -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+        </dependency>
         <dependency>
             <groupId>io.onfhir</groupId>
             <artifactId>onfhir-expression_${scala.binary.version}</artifactId>
