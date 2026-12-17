@@ -118,7 +118,7 @@
              published POMs. All of them have to: in a module that left it to
              onfhir-common, the older copy under a consumer's own json4s-jackson
              would be just as near and could win. -->
-        <jackson.version>2.21.9</jackson.version>
+        <jackson.version>2.21.10</jackson.version>
         <!-- The ANTLR runtime Spark 4.3.x bundles. It must equal the version of
              the tool that generated the FHIRPath parser: ANTLR changed its
              serialized parser format in 4.10, so a mismatched pair fails when
