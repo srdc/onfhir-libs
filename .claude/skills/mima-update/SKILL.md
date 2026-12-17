@@ -7,7 +7,7 @@ description: Accept an intentional binary break by regenerating the MiMa baselin
 
 The live baseline is whichever file `$baseline` names in
 `scripts/check-binary-compatibility.ps1` - currently
-`docs/compatibility/mima-4.0.1-accepted.txt`. Read the script rather than
+`docs/compatibility/mima-5.0.0-accepted.txt`. Read the script rather than
 assuming a version: the pair is retargeted at the newest release after every
 publish (RELEASING.md section 5), and older `mima-<version>-*` files are kept
 only as the historical record of what that release changed. Never regenerate
@@ -22,7 +22,7 @@ regression to fix in code. A baseline update is valid ONLY when the same
 change also updates:
 
 1. the reconciliation document named in the script's report header, currently
-   `docs/compatibility/mima-4.0.1-reconciliation.md` - the issue-family row
+   `docs/compatibility/mima-5.0.0-reconciliation.md` - the issue-family row
    explaining the break and pointing at the migration guide section;
 2. the migration guide under `docs/migration/` - the consumer-facing
    old-vs-new row (and `CHANGELOG.md` if the change is user-visible).

@@ -3,9 +3,9 @@
 > **Historical record.** This pair (`mima-3.3-accepted.txt` and this document)
 > is the permanent record of what 4.0.0 changed relative to 3.3. It is no
 > longer regenerated: the gate is retargeted at the newest published API after
-> every release, so the live pair is now
-> [`mima-4.0.1-reconciliation.md`](mima-4.0.1-reconciliation.md) with
-> `mima-4.0.1-accepted.txt`.
+> every release, so the live pair is the one
+> `scripts/check-binary-compatibility.ps1` names. The next record, of what
+> 5.0.0 changed, is [`mima-4.0.1-reconciliation.md`](mima-4.0.1-reconciliation.md).
 
 The accepted machine baseline (`mima-3.3-accepted.txt`) compares the current
 reusable JARs with the public `3.3` artifacts. Version `4.0.0` is

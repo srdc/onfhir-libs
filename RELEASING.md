@@ -166,7 +166,8 @@ chain before anything is published:
   baseline and reconciliation as the permanent record of that release,
   never regenerating them. The 4.0.0 retarget followed exactly this shape:
   `mima-3.3-*` stayed as the 4.0.0 record, `mima-4.0.0-*` became the live
-  pair. After a patch or minor, whose baseline holds no breaks to preserve,
+  pair; after 5.0.0, `mima-4.0.1-*` stayed as the 5.0.0 record and
+  `mima-5.0.0-*` became live. After a patch or minor, whose baseline holds no breaks to preserve,
   rename the live pair to the new version instead, as the 4.0.1 retarget did.
 - Bump `revision` in the root `pom.xml` to the next development version.
 - Announce as appropriate (release notes, downstream consumers).

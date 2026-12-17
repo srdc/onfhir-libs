@@ -1,5 +1,12 @@
 # MiMa 4.0.1 Compatibility Reconciliation
 
+> **Historical record.** This pair (`mima-4.0.1-accepted.txt` and this document)
+> is the permanent record of what 5.0.0 changed relative to 4.0.1. It is no
+> longer regenerated: after the 5.0.0 release the gate was retargeted at the
+> published 5.0.0 API, so the live pair is
+> [`mima-5.0.0-reconciliation.md`](mima-5.0.0-reconciliation.md) with
+> `mima-5.0.0-accepted.txt`.
+
 The accepted machine baseline (`mima-4.0.1-accepted.txt`) compares the current
 reusable JARs with the published `4.0.1` artifacts on Maven Central. Version
 `5.0.0` is intentionally a major release. This table groups every reported
